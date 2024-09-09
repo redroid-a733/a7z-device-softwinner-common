@@ -1,0 +1,34 @@
+allow hal_face_default hidl_token_hwservice:hwservice_manager find;
+allow hal_face_default hal_graphics_mapper_hwservice:hwservice_manager find;
+allow hal_face_default gpu_device:chr_file rw_file_perms;
+allow hal_face_default ion_device:chr_file rw_file_perms;
+allow hal_face_default vendor_data_file:dir create_dir_perms;
+allow hal_face_default vendor_data_file:file create_file_perms;
+allow hal_camera_default hal_face_default:fd use;
+allow hal_face_default system_app:fd use;
+
+set_prop(hal_face_default, vendor_face_prop)
+
+# npu
+allow hal_face_default npu_device:chr_file rw_file_perms;
+allow hal_face_default npu_device:dir r_dir_perms;
+
+# dumpsys
+binder_call(shell, hal_face_default)
+allow hal_face_default shell:fd use;
+allow hal_face_default shell:fifo_file write;
+
+# allocator
+hal_client_domain(hal_face_default, hal_graphics_allocator)
+allow hal_face_default hal_graphics_allocator_hwservice:hwservice_manager find;
+allow hal_face_default hal_graphics_allocator_service:service_manager find;
+binder_call(hal_face_default, hal_graphics_allocator_default)
+
+# camera
+allow hal_face_default fwk_camera_hwservice:hwservice_manager find;
+get_prop(hal_face_default, camera_config_prop)
+binder_call(hal_face_default, cameraserver)
+binder_call(cameraserver, hal_face_default)
+
+# sensor
+allow hal_face_default fwk_sensor_hwservice:hwservice_manager find;

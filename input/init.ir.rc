@@ -1,0 +1,4 @@
+on boot
+    # insmode ir-rx module
+    insmod /vendor/lib/modules/ir-nec-decoder.ko
+    insmod /vendor/lib/modules/sunxi-ir-rx.ko

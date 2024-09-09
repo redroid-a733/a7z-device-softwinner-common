@@ -1,0 +1,92 @@
+genfscon sysfs /module/rtc_sunxi u:object_r:sysfs_rtc:s0
+genfscon sysfs /module/sun8iw15_sndcodec u:object_r:sysfs_audio:s0
+genfscon sysfs /module/sun50iw10_sndcodec u:object_r:sysfs_audio:s0
+genfscon sysfs /module/snd_soc_sunxi_component_jack u:object_r:sysfs_audio:s0
+genfscon sysfs /module/kernel/parameters/panic u:object_r:sysfs_kernel_notes:s0
+genfscon sysfs /devices/platform/soc@2900000/soc@2900000:codec_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:codec_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:daudio0_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:daudio2_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:owa_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:i2s0_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:i2s2_mach  u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/snd_aloop.0  u:object_r:sysfs_sound:s0
+genfscon sysfs /class/snd_sunxi/module u:object_r:sysfs_sound:s0
+genfscon sysfs /class/snd_sunxi/dump u:object_r:sysfs_sound:s0
+genfscon sysfs /devices/platform/soc@2900000/block u:object_r:sysfs_devices_block:s0
+genfscon sysfs /devices/platform/soc@2900000/4022000.sdmmc u:object_r:sysfs_devices_block:s0
+
+genfscon proc /bootevent u:object_r:proc_bootevent:s0
+genfscon proc /pvr u:object_r:proc_pvr:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-usb/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /class/power_supply/axp2202-usb/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-usb-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-battery-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp803-ac-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@2900000/7000000.rtc u:object_r:sysfs_rtc:s0
+
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-bat-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-usb-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-usb/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-006b/eta6973-charger-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-006b/eta6973-charger-power-supply.0/power_supply/eta6973-charger/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-003c/axp519-charger-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-003c/axp519-charger-power-supply.0/power_supply/axp519-charger/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /devices/platform/soc@3000000/7000000.rtc u:object_r:sysfs_rtc:s0
+genfscon sysfs /devices/platform/soc@3000000/7090000.rtc/rtc/rtc0/wakealarm u:object_r:sysfs_rtc:s0
+
+#sys_wakeup soc@3000000
+genfscon sysfs /devices/platform/soc@3000000/7090000.rtc/wakeup                             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/7090000.rtc/rtc/rtc0/alarmtimer.0.auto/wakeup  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0036/wakeup             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/4101000.ehci0-controller/wakeup                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/4101400.ohci0-controller/wakeup                u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/4100000.udc-controller/wakeup                  u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:btlpm/wakeup                       u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0034/wakeup             u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@3000000/soc@3000000:usbc2@0/4d00000.xhci2-controller/wakeup            u:object_r:sysfs_wakeup:s0
+
+
+genfscon sysfs /devices/virtual/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /class/thermal u:object_r:sysfs_thermal:s0
+genfscon sysfs /class/axp/axp_reg  u:object_r:sysfs_axp:s0
+genfscon sysfs /class/sunxi_info/sys_info  u:object_r:sysfs_pqd_r:s0
+genfscon proc /sys/vm/swappiness u:object_r:proc_swappiness:s0
+genfscon sysfs /devices/platform/50000000.reboot_escrow u:object_r:sysfs_pmem:s0
+genfscon sysfs /devices/platform/soc@2900000/4021000.sdmmc/mmc_host u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@3000000/4021000.sdmmc/mmc_host u:object_r:sysfs_net:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7000000.rtc/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7000000.rtc/rtc/rtc0/alarmtimer.0.auto/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/5101000.ehci0-controller/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/5101400.ohci0-controller/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/5100000.udc-controller/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/soc@2900000:btlpm/wakeup u:object_r:sysfs_wakeup:s0
+
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/wakeup1 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/wakeup3 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-bat-power-supply.0/power_supply/axp2202-battery/wakeup4 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-battery/wakeup1 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-usb/wakeup2 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-usb/wakeup3 u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc@2900000/7081400.s_twi/i2c-6/6-0034/axp2202-usb-power-supply.0/power_supply/axp2202-usb/wakeup4 u:object_r:sysfs_wakeup:s0
+
+#vibrator
+genfscon sysfs /class/vibrator/on u:object_r:sysfs_vibrator:s0
+
+# hdmi extcon
+genfscon sysfs  /devices/platform/soc@3000000/5520000.hdmi/extcon u:object_r:sysfs_extcon:s0
+genfscon sysfs /devices/virtual/hdmi/hdmi/attr/edid u:object_r:sysfs_hdmi:s0
+
+# dp extcon
+genfscon sysfs  /devices/platform/soc@3000000/5720000.edp0/extcon u:object_r:sysfs_extcon:s0
+# gpio_sw
+genfscon sysfs  /devices/platform/gpio_sw.0/gpio_sw/normal_led/data u:object_r:sysfs_gpio_sw:s0
+genfscon sysfs  /devices/platform/gpio_sw.0/gpio_sw/standby_led/data u:object_r:sysfs_gpio_sw:s0
+
+# usb
+genfscon sysfs /devices/platform/soc@3000000/4100000.udc-controller/udc/4100000.udc-controller/current_speed u:object_r:sysfs_usb_device:s0
+

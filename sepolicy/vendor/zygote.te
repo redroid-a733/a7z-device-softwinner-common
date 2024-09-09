@@ -1,0 +1,14 @@
+allow zygote proc_bootevent:file { write open getattr };
+allow zygote adbd:unix_stream_socket connectto;
+allow zygote servicemanager:binder call;
+allow zygote system_server:binder { call transfer };
+allow zygote user_profile_data_file:file getattr;
+allow zygote input_device:chr_file { getattr open write };
+allow zygote input_device:dir search;
+allow zygote display_service:service_manager find;
+allow zygote input_service:service_manager find;
+allow zygote package_service:service_manager find;
+allow zygote permissionmgr_service:service_manager find;
+allow zygote window_service:service_manager find;
+allow zygote activity_service:service_manager find;
+set_prop(zygote, system_prop)

@@ -1,0 +1,43 @@
+DroidBoostVerison=2.0.31  Date=20230426
+
+#.public: init for log DroidBoostVerison
+#.mem: limit for caches ;  frameworks/base/ && device/softwinner/cupid-p3;   author=luoweijian
+#.boot:
+#.benchmark:
+#.experience:
+#.appstart:
+#.game:
+#.camera:
+#.theme_style:
+
+1.boot:supprot bootevent on android T; frameworks/base && frameworks/native && packages/apps/Launcher3 && linux-5.15 && bsp && device/config/a133; author=lianjintao;
+2.boot:opt:adjust classes and resources preloading timing; frameworks/base; author=lianjintao
+3.boot:opt:reduce InitBeforeStartServices took time; frameworks/base; author=lianjintao
+4.boot:opt:remove fgthread to speed up SystemUserUnlock; frameworks/base; author=lianjintao
+5.boot:opt:reduce RenderEngine shader numbers; frameworks/native; author=lianjintao
+6.public:add DroidBoost enable/disable switch,default enable; frameworks/base; author=jiangbin
+7.boot:prefinish bootanimation; frameworks/base; author=lianjintao
+8.boot:opt:turn off wifi and start after locked boot completed; frameworks/base; author=lianjintao
+9.boot:opt:set cpufreq governor performance default; device/softwinner/ceres && device/softwinner/saturn author=lianjintao
+10.experience:scene-check init; frameworks/base; author=jiangbin
+11.experinece:power-scene control optimize(bench-launch-display-music mode); frameworks/base; author=jiangbin
+12.appstart:reseve-process optimize policy; frameworks/base; author=jiangbin
+13.appstart:heap-limit,animation,sf-skip; frameworks/base && frameworks/native; author=jiangbin
+14.appstart:pgo optimize; framewors/base && art; author=jiangbin
+15.boot:atrace:support dynamics enable tracing; frameworks/native && brandy-2.0/u-boot-2018; author=lianjintao;
+16.boot:disable verified class when forkSystemServer; frameworks/base && art && libcore; author=lianjintao;
+17.boot:delay some modules load until init-boot; device/softwinner/ceres; author=lianjintao;
+18.boot:reduce RenderEngine shader numbers; frameworks/native; author=lianjintao;
+19.boot:start OverlayManagerService in SystemServerInitThreadPool; frameworks/base; author=lianjintao;
+20.appstart:aw-iorap init; framewors/base && system/iorap; author=jiangbin
+21.boot:optimize rcu_idle_gp_delay para; device/softwinner/ceres; author=lianjintao;
+22.boot:support treadahead; vendor/aw/public && device/softwinner/ceres && device/softwinner/saturn && device/softwinner/common; author=lianjintao;
+23.boot:default disable verify class on all platform; device/softwinner/common && frameworks/base; author=lianjintao;
+24.appstart:set fifo-priority fo ui-rt thread; frameworks/base; author=jiangbin
+25.boot:default load modules parallel; device/softwinner/common; author=lianjintao;
+26:boot:delay phone start until bootcomplete; packages/services/Telephony; author=lianjintao;
+27.benchmark:add taskcheck and memboost mode; framewors/base;vendor/aw author=jiangbin
+28.boot:background dexopt on bootcomplete; framewors/base; author=lianjintao;
+29.experience:scene optimize for language change; frameworks/base; author=jiangbin
+30.benchmark:add jpeg optimize policy for antutu; frameworks/base;author=jiangbin
+31.appstart:experience:add uclamp control policy for ui; frameworks/base;author=jiangbin

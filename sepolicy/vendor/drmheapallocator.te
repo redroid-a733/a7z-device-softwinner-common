@@ -1,0 +1,13 @@
+type drmheapallocator, domain;
+type drmheapallocator_exec, exec_type, vendor_file_type, file_type;
+
+init_daemon_domain(drmheapallocator)
+
+add_service(drmheapallocator,drmheapallocator_service)
+allow drmheapallocator cedar_device:chr_file { open ioctl read write map };
+allow drmheapallocator system_file:dir { open read };
+allow drmheapallocator tee_device:chr_file { open ioctl read write };
+allow drmheapallocator cedar_device:chr_file map;
+allow drmheapallocator drm_heap_device:chr_file { open ioctl read write };
+allow drmheapallocator servicemanager:binder { call transfer };
+allow drmheapallocator vndbinder_device:chr_file { ioctl open read write map};

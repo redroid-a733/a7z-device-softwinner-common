@@ -1,0 +1,7 @@
+vendor.display.output.IDisplayOutputManager/default u:object_r:hal_awdisplayoutput_service:s0
+background                                          u:object_r:background_service:s0
+eink                                                u:object_r:surfaceflinger_service:s0
+android.hardware.drm.IDrmFactory/widevine           u:object_r:hal_drm_service:s0
+vendor.hardware.drmheapallocator.IDrmHeapAllocator/default          u:object_r:drmheapallocator_service:s0
+softwinner.systemmix                                u:object_r:softwinner_service:s0
+android.hardware.camera.provider.ICameraProvider/external/0  u:object_r:hal_camera_service:s0

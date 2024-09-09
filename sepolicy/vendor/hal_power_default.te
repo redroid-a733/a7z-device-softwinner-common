@@ -1,0 +1,24 @@
+
+allow hal_power_default sysfs:file rw_file_perms;
+allow hal_power_default sysfs_devices_system_cpu:file write;
+allow hal_power_default sysfs_thermal:dir { search };
+allow hal_power_default sysfs_thermal:file rw_file_perms;
+allow hal_power_default ram_device:chr_file rw_file_perms;
+allow hal_power_default sysfs_devices_block:dir search;
+allow hal_power_default sysfs_devices_block:file rw_file_perms;
+
+allow hal_power_default self:capability sys_nice;
+
+allow hal_power_default kernel:dir { open read search };
+allow hal_power_default kernel:file { open read };
+allow hal_power_default kernel:process setsched;
+
+allow hal_power_default hal_graphics_composer_default:dir { open read search };
+allow hal_power_default hal_graphics_composer_default:file { open read };
+allow hal_power_default hal_graphics_composer_default:process setsched;
+
+allow hal_power_default lmkd:dir { open read search };
+allow hal_power_default lmkd:file { open read };
+allow hal_power_default lmkd:process setsched;
+
+allow hal_power_default self:netlink_kobject_uevent_socket { create bind setopt read };

@@ -1,0 +1,26 @@
+allow cameraserver hal_allocator_server:fd use;
+allow cameraserver gpu_device:chr_file{ open read write ioctl getattr};
+allow cameraserver gpu_device:chr_file map;
+#allow cameraserver vendor_default_prop:file {open read getattr};
+# for external camera
+allow cameraserver device:dir r_dir_perms;
+allow cameraserver video_device:dir r_dir_perms;
+allow cameraserver video_device:chr_file rw_file_perms;
+
+allow cameraserver cedar_device:chr_file { ioctl open read write map};
+allow cameraserver graphics_device:chr_file {ioctl open read write};
+allow cameraserver audio_service:service_manager {find};
+allow cameraserver tmpfs:lnk_file {read};
+allow cameraserver storage_file:lnk_file {read};
+allow cameraserver storage_file:dir {search};
+allow cameraserver mnt_user_file:dir {search};
+allow cameraserver mnt_user_file:lnk_file {read};
+allow cameraserver media_rw_data_file:file {open read write create setattr getattr};
+allow cameraserver media_rw_data_file:dir {search write open read add_name};
+allow cameraserver hal_configstore_default:binder {call};
+allow cameraserver vfat:dir {search read open write add_name};
+allow cameraserver vfat:file {open read write create getattr setattr};
+allow cameraserver mnt_media_rw_file:file {open read write create setattr getattr};
+allow cameraserver mnt_media_rw_file:dir {search write open read add_name};
+allow cameraserver fuse:file { read write };
+allow cameraserver sysfs_pqd_r:file { open read getattr };

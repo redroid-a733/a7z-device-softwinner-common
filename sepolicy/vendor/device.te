@@ -1,0 +1,14 @@
+type cedar_device, dev_type;
+type private_block_device, dev_type;
+type zram_backing_device, dev_type;
+type sunxi_soc_device, dev_type;
+type deinterlace_device, dev_type;
+type sst_storage_device, dev_type, fs_type;
+type ab_block_device, dev_type;
+type drm_heap_device, dev_type, mlstrustedobject;
+type i2c_device, dev_type, mlstrustedobject;
+type npu_device, dev_type, mlstrustedobject;
+type airoha_gps_spi, dev_type;
+type airoha_mock_gps, dev_type;
+type gps_device, dev_type;
+

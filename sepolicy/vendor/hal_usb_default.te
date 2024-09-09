@@ -1,0 +1,18 @@
+# Declared by system/sepolicy/vendor/hal_usb_default.te
+# type hal_usb_default, domain;
+# hal_server_domain(hal_usb_default, hal_usb)
+
+# type hal_usb_default_exec, exec_type, vendor_file_type, file_type;
+# init_daemon_domain(hal_usb_default)
+
+r_dir_file(hal_usb_default, sysfs_usb_c)
+allow hal_usb_default sysfs_usb_c:file w_file_perms;
+allow hal_usb_default sysfs_usb_device:dir r_dir_perms;
+allow hal_usb_default sysfs_usb_device:file rw_file_perms;
+allow hal_usb_default configfs:dir create_dir_perms;
+allow hal_usb_default configfs:file create_file_perms;
+allow hal_usb_default functionfs:dir { watch watch_reads };
+
+set_prop(hal_usb_default, vendor_usb_config_prop)
+get_prop(hal_usb_default, vendor_usb_prop)
+get_prop(hal_usb_default, usb_control_prop)
