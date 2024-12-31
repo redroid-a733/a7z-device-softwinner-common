@@ -22,6 +22,9 @@
 #include <fcntl.h>
 #include <errno.h>
 #include <android-base/logging.h>
+#include <android-base/file.h>
+#include <android-base/properties.h>
+#include <android-base/strings.h>
 
 
 #include "BootHead.h"
@@ -53,6 +56,7 @@ typedef struct mmc_ioc_erase_cmd {
 #define CMDLINE_FILE_PATH "/proc/cmdline"
 #define BOOTCONFIG_FILE_PATH "/proc/bootconfig"
 #define VERIFIED_BOOT "androidboot.verifiedbootstate"
+#define SECURE_OS_EXIST "androidboot.secure_os_exist"
 
 static int _is_secure = 0;
 
@@ -134,24 +138,66 @@ int getFlashType() {
 
 #define CHECK_SOC_SECURE_ATTR 0x00
 #define CHECK_BOOT_SECURE_ATTR 0x04
+
+void ImportBootconfigRecovery(const std::string& bootconfig,
+                                const std::function<void(std::string, std::string)>& fn) {
+    for (std::string_view line : android::base::Split(bootconfig, "\n")) {
+        const auto equal_pos = line.find('=');
+        std::string key = android::base::Trim(std::string(line.substr(0, equal_pos)));
+        if (key.empty()) {
+            continue;
+        }
+        std::string value;
+        if (equal_pos != line.npos) {
+            value = android::base::Trim(std::string(line.substr(equal_pos + 1)));
+            // If the value is a comma-delimited list, the kernel would insert a space between the
+            // list elements when read from /proc/bootconfig.
+            // BoardConfig.mk:
+            //      BOARD_BOOTCONFIG := key=value1,value2,value3
+            // /proc/bootconfig:
+            //      key = "value1", "value2", "value3"
+            if (key == "androidboot.boot_device" || key == "androidboot.boot_devices") {
+                // boot_device[s] is a special case where a list element can contain comma and the
+                // caller expects a space-delimited list, so don't remove space here.
+                value.erase(std::remove(value.begin(), value.end(), '"'), value.end());
+            } else {
+                // In order to not break the expectations of existing code, we modify the value to
+                // keep the format consistent with the kernel cmdline by removing quote and space.
+                std::string_view sv(value);
+                android::base::ConsumePrefix(&sv, "\"");
+                android::base::ConsumeSuffix(&sv, "\"");
+                value = android::base::StringReplace(sv, R"(", ")", ",", true);
+            }
+        }
+        // "key" and "key =" means empty value.
+        fn(std::move(key), std::move(value));
+    }
+}
+
+bool GetBootconfigRecovery(const std::string& bootconfig, const std::string& key,
+                             std::string* out) {
+    bool found = false;
+    ImportBootconfigRecovery(bootconfig, [&](std::string config_key, std::string value) {
+        if (!found && config_key == key) {
+            *out = std::move(value);
+            found = true;
+        }
+    });
+    return found;
+}
+
 /*
  * Check secure solution or not
  * Return 0 if normal , return 1 if secure
  */
 int check_soc_is_secure(void) {
-    int fd = -1;
-    char bootconfig[4096];
-    //read boot info from /proc/bootconfig
-    if ((fd = open(BOOTCONFIG_FILE_PATH, O_RDONLY)) == -1) {
-		LOG(INFO) << "burnboot: can't open /proc/bootconfig";
-        printf("burnboot: can't open /proc/bootconfig \n");
-    }
-    if (read(fd, bootconfig, 4096) < 0) {
-		LOG(INFO) << "burnboot: can't read /proc/bootconfig";
-        printf("burnboot: can't read /proc/bootconfig \n");
-    }
-    if (fd != -1) close(fd);
-    if (strstr(bootconfig, VERIFIED_BOOT))
+	std::string bootconfig;
+    std::string secure_value;
+
+    android::base::ReadFileToString("/proc/bootconfig", &bootconfig);
+    GetBootconfigRecovery(bootconfig, SECURE_OS_EXIST, &secure_value);
+
+    if (secure_value == "1")
         _is_secure = 1;
     else
         _is_secure = 0;

@@ -120,6 +120,7 @@
 
 # gps
 /dev/ttyAS2                                                               u:object_r:gnss_device:s0
+/dev/ttyAS4                                                               u:object_r:gnss_device:s0
 /dev/ttyAS6                                                               u:object_r:gnss_device:s0
 /(vendor|system/vendor)/bin/hw/android\.hardware\.gnss-aidl-service.aw    u:object_r:hal_gnss_default_exec:s0
 /vendor/bin/hw/android\.hardware\.gnss@2\.1-service-airoha u:object_r:airoha_gnss_hal_exec:s0
@@ -205,6 +206,7 @@
 # awdisplay
 /system/bin/displayservice  u:object_r:awdisplay_exec:s0
 /vendor/bin/display.output-service u:object_r:hal_awdisplayoutput_default_exec:s0
+/vendor/bin/aw_display.output-service u:object_r:hal_awdisplayoutput_default_exec:s0
 /system/bin/einkservice  u:object_r:awdisplay_exec:s0
 /data/eink(/.*)?         u:object_r:eink_data_file:s0
 
@@ -287,6 +289,7 @@
 
 #power
 /vendor/bin/hw/android\.hardware\.power-service\.aw u:object_r:hal_power_default_exec:s0
+/vendor/bin/hw/android\.hardware\.power-service\.aw-v2 u:object_r:hal_power_default_exec:s0
 
 #hw codec2
 /(vendor|system/vendor)/bin/hw/android\.hardware\.media\.aw\.c2@1\.0-service   u:object_r:mediacodec_exec:s0

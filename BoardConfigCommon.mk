@@ -1,4 +1,3 @@
--include device/softwinner/common/config/vendorcommand.mk
 # image related
 TARGET_NO_BOOTLOADER := true
 TARGET_NO_RECOVERY := false

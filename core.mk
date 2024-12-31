@@ -1,6 +1,8 @@
 # This is a core makefile that should be included at the begginning of the product makefile
 # It provides the whole target arch info. Product makefile must define TARGET_ARCH correctly
 # And then include this makefile immediately
+include device/softwinner/common/config/vendorcommand.mk
+
 ifeq ($(TARGET_ARCH),arm)
     # This is a 32bit only device
     TARGET_ARCH_VARIANT := armv7-a-neon

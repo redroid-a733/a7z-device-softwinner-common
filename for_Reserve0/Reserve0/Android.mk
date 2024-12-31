@@ -1,0 +1,17 @@
+LOCAL_PATH := $(call my-dir)
+
+include $(CLEAR_VARS)
+LOCAL_MODULE := Reserve0.img
+LOCAL_MODULE_CLASS:= ETC
+LOCAL_MODULE_PATH := $(PRODUCT_OUT)
+
+PARTITION_SIZE_M := 16
+
+GEN := $(local-generated-sources-dir)/$(LOCAL_MODULE)
+
+$(GEN): $(LOCAL_PATH)/gen.sh $(PARTITION_FILE_LIST)
+	$< $@ $(PARTITION_SIZE_M) "$(PARTITION_FILE_LIST)"
+
+LOCAL_PREBUILT_MODULE_FILE := $(GEN)
+
+include $(BUILD_PREBUILT)

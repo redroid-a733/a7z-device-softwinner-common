@@ -35,6 +35,9 @@ genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-006b/eta6973
 genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-0062/axp2601-bat-power-supply.0 u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-003c/axp519-charger-power-supply.0 u:object_r:sysfs_batteryinfo:s0
 genfscon sysfs /devices/platform/soc@3000000/7081400.s_twi0/i2c-6/6-003c/axp519-charger-power-supply.0/power_supply/axp519-charger/input_current_limit u:object_r:battery_input_module:s0
+genfscon sysfs /devices/platform/soc@3000000/7083000.twi/i2c-13/13-0034/axp515-bat-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7083000.twi/i2c-13/13-0034/axp515-usb-power-supply.0 u:object_r:sysfs_batteryinfo:s0
+genfscon sysfs /devices/platform/soc@3000000/7083000.twi/i2c-13/13-0034/axp515-usb-power-supply.0/power_supply/axp515-usb/input_current_limit u:object_r:battery_input_module:s0
 genfscon sysfs /devices/platform/soc@3000000/7000000.rtc u:object_r:sysfs_rtc:s0
 genfscon sysfs /devices/platform/soc@3000000/7090000.rtc/rtc/rtc0/wakealarm u:object_r:sysfs_rtc:s0
 
