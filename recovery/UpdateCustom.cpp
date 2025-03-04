@@ -39,6 +39,7 @@
 #include "BurnBoot.h"
 #include "BurnNandBoot.h"
 #include "BurnSdBoot.h"
+#include "BurnUfsBoot.h"
 
 #include "UpdateCustom.h"
 
@@ -108,9 +109,14 @@ int updateUboot(ZipArchiveHandle zip) {
     if (secure) {
         boot0_fex = TOC0_FEX;
         uboot_fex = TOC1_FEX;
+        if (flash_type == FLASH_TYPE_UFS) {
+            boot0_fex = TOC0_UFS_FEX;
+        }
     } else {
         if (flash_type == FLASH_TYPE_NAND) {
             boot0_fex = BOOT0_NAND_FEX;
+        } else if (flash_type == FLASH_TYPE_UFS) {
+            boot0_fex = BOOT0_UFS_FEX;
         } else {
             boot0_fex = BOOT0_EMMC_FEX;
         }
@@ -126,6 +132,11 @@ int updateUboot(ZipArchiveHandle zip) {
     if (flash_type == FLASH_TYPE_NAND) {
         ret = executeUbootUpdateNew(burnNandBoot, zip, filepath_uboot.c_str(), true) &
             executeUbootUpdateNew(burnNandBoot, zip, filepath_boot0.c_str(), false);
+    } else if (flash_type == FLASH_TYPE_UFS) {
+        ret = executeUbootUpdate(
+        burnUfsBoot0, zip, filepath_boot0.c_str()) > 0 &&
+        executeUbootUpdate(
+        burnUfsUboot, zip, filepath_uboot.c_str()) > 0 ? 0 : -1;
     } else {
         ret = executeUbootUpdate(
         burnSdBoot0, zip, filepath_boot0.c_str()) > 0 &&

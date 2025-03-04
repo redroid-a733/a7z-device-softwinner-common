@@ -484,17 +484,21 @@ function update_uboot()
         _fex_copy $fex_out/env.fex ./env.fex
         _fex_copy $fex_out/boot0_nand.fex ./boot0_nand.fex
         _fex_copy $fex_out/boot0_sdcard.fex ./boot0_sdcard.fex
+        _fex_copy $fex_out/boot0_ufs.fex ./boot0_ufs.fex
+        _fex_copy $fex_out/toc0_ufs.fex ./toc0_ufs.fex
         _fex_copy $fex_out/boot_package.fex ./u-boot.fex
         _fex_copy $fex_out/toc1.fex ./toc1.fex
         _fex_copy $fex_out/toc0.fex ./toc0.fex
         local zip_path="./IMAGES/custom.img"
-        zip -q -m ${zip_path} boot-resource.fex env.fex boot0_nand.fex boot0_sdcard.fex u-boot.fex toc1.fex toc0.fex
+        zip -q -m ${zip_path} boot-resource.fex env.fex boot0_nand.fex boot0_sdcard.fex u-boot.fex toc1.fex toc0.fex toc0_ufs.fex boot0_ufs.fex
         _truncate_zip ${zip_path}
     else
         _fex_copy $fex_out/boot-resource.fex ./IMAGES/boot-resource.fex
         _fex_copy $fex_out/env.fex ./IMAGES/env.fex
         _fex_copy $fex_out/boot0_nand.fex ./IMAGES/boot0_nand.fex
         _fex_copy $fex_out/boot0_sdcard.fex ./IMAGES/boot0_sdcard.fex
+        _fex_copy $fex_out/boot0_ufs.fex ./IMAGES/boot0_ufs.fex
+        _fex_copy $fex_out/toc0_ufs.fex ./IMAGES/toc0_ufs.fex
         _fex_copy $fex_out/boot_package.fex ./IMAGES/u-boot.fex
         _fex_copy $fex_out/toc1.fex ./IMAGES/toc1.fex
         _fex_copy $fex_out/toc0.fex ./IMAGES/toc0.fex

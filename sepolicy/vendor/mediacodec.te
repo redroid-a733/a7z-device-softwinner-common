@@ -12,3 +12,10 @@ allow mediacodec vendor_data_file:file { read write open getattr map append};
 allow mediacodec codec2_vendor_data_file:dir { search write add_name};
 allow mediacodec codec2_vendor_data_file:file { create write open append getattr};
 allow mediacodec sysfs_pqd_r:file { open read getattr };
+allow mediacodec graphics_device:chr_file { ioctl open read write };
+allow mediacodec npu_device:chr_file { ioctl open read write map };
+allow mediacodec vendor_awdisplayoutput_prop:property_service { set };
+allow mediacodec vendor_awdisplayoutput_prop:file { open read getattr map };
+allow mediacodec property_socket:sock_file { write };
+allow mediacodec init:unix_stream_socket { connectto };
+hal_client_domain(mediacodec, hal_power)

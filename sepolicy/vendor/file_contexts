@@ -70,6 +70,7 @@
 /dev/block/nand0                u:object_r:root_block_device:s0
 /dev/block/mmcblk0              u:object_r:root_block_device:s0
 /dev/block/mmcblk1              u:object_r:root_block_device:s0
+/dev/block/sda                  u:object_r:root_block_device:s0
 /dev/block/mmcblk0p1            u:object_r:sdcard_block_device:s0
 /dev/block/mmcblk1p1            u:object_r:sdcard_block_device:s0
 /dev/block/by-name/userdata     u:object_r:userdata_block_device:s0

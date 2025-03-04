@@ -71,6 +71,7 @@ cc_library_static {
         "UpdateCustom.cpp",
         "BurnNandBoot.cpp",
         "BurnSdBoot.cpp",
+        "BurnUfsBoot.cpp",
         "Utils.cpp",
         "BurnCustomPartition/BurnCustomPartition.cpp",
     ],

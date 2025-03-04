@@ -22,6 +22,7 @@
 #define FLASH_TYPE_NAND  0
 #define FLASH_TYPE_SD1  1
 #define FLASH_TYPE_SD2  2
+#define FLASH_TYPE_UFS  8
 #define FLASH_TYPE_UNKNOW	-1
 
 #define STAMP_VALUE             0x5F0A6C39

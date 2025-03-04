@@ -22,8 +22,10 @@
 
 #define BOOT0_NAND_FEX "boot0_nand.fex"
 #define BOOT0_EMMC_FEX "boot0_sdcard.fex"
+#define BOOT0_UFS_FEX "boot0_ufs.fex"
 #define UBOOT_FEX "u-boot.fex"
 #define TOC0_FEX "toc0.fex"
+#define TOC0_UFS_FEX "toc0_ufs.fex"
 #define TOC1_FEX "toc1.fex"
 
 typedef int (*DeviceBurn)(BufferExtractCookie *cookie);

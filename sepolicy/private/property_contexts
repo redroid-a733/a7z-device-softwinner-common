@@ -9,6 +9,7 @@ mediasw.stopscaner                    u:object_r:system_prop:s0
 mediasw.stopdeinterlace               u:object_r:system_prop:s0
 mediasw.sft.rawdata                   u:object_r:system_prop:s0
 audio.device.out.active               u:object_r:system_prop:s0
+persist.sys.media.config.             u:object_r:media_config_prop:s0
 
 # ro.radio.noawril should same as ro.radio.noril
 ro.radio.noawril            u:object_r:exported_default_prop:s0
