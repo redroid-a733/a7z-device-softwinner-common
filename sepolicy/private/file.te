@@ -1,0 +1,3 @@
+
+# /metadata/prefetch files
+type prefetch_metadata_file, file_type;

@@ -52,6 +52,7 @@
 
 # cedar_dev
 /dev/cedar_dev             u:object_r:cedar_device:s0
+/dev/cedar_dev_ve2         u:object_r:cedar_device:s0
 /dev/googlevp9_dev         u:object_r:cedar_device:s0
 /dev/deinterlace           u:object_r:deinterlace_device:s0
 

@@ -1,0 +1,4 @@
+
+
+# Allow shell to start/stop prefetch
+set_prop(shell, ctl_prefetch_prop)

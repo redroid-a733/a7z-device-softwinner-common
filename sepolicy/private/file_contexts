@@ -1,0 +1,5 @@
+
+/system/bin/prefetch              u:object_r:prefetch_exec:s0
+/metadata/prefetch(/.*)?    u:object_r:prefetch_metadata_file:s0
+
+

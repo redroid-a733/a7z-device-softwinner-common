@@ -1,0 +1,6 @@
+
+system_internal_prop(ctl_prefetch_prop)
+
+system_internal_prop(prefetch_service_prop)
+system_vendor_config_prop(prefetch_boot_prop)
+
