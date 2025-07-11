@@ -22,3 +22,4 @@ type sysfs_hdmi, fs_type, sysfs_type;
 type sysfs_gpio_sw, fs_type, sysfs_type;
 type airoha_data_file, file_type, data_file_type;
 type anld_socket_file, file_type;
+type cec_device, dev_type;

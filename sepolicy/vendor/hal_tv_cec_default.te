@@ -6,4 +6,5 @@ allow hal_tv_cec_default sysfs_extcon:file {read open getattr};
 allow hal_tv_cec_default sysfs_hdmi:file {read open getattr};
 allow hal_tv_cec_default sysfs_hdmi:dir {search read open getattr};
 allow hal_tv_cec_default vendor_cec_prop:file { open read getattr map };
+allow hal_tv_cec_default cec_device:chr_file  { open read write ioctl getattr };
 set_prop(hal_tv_cec_default, vendor_cec_prop)

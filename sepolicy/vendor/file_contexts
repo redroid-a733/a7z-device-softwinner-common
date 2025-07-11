@@ -13,7 +13,7 @@
 
 # graphics device labeling
 /dev/disp               u:object_r:graphics_device:s0
-/dev/cec                u:object_r:graphics_device:s0
+/dev/cec0               u:object_r:graphics_device:s0
 /dev/hdmi               u:object_r:graphics_device:s0
 /dev/extcon             u:object_r:graphics_device:s0
 /dev/transform          u:object_r:graphics_device:s0
